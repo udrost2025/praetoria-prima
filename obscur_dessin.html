@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scénario JDR - Quête 1 : Obscur Dessin</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'parchment-light': '#fbf8f0',
+                        'parchment-card': '#f3ede0',
+                        'roman-red': '#8b0000',
+                        'roman-gold': '#9a7b38',
+                        'roman-dark': '#2a1f1a',
+                        'roman-muted': '#5c4d44',
+                    },
+                    fontFamily: {
+                        'serif': ['"EB Garamond"', 'Georgia', 'serif'],
+                        'cinzel': ['Cinzel', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f4eee1;
+            color: #2a1f1a;
+            font-family: 'EB Garamond', Georgia, serif;
+        }
+
+        .card-parchment {
+            background-color: #fbf8f0;
+            border: 1px solid #dcd1be;
+        }
+
+        .custom-checkbox {
+            appearance: none;
+            width: 1.15rem;
+            height: 1.15rem;
+            border: 1.5px solid #8b0000;
+            border-radius: 0.2rem;
+            background-color: #fbf8f0;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+            transition: all 0.15s ease-in-out;
+        }
+        .custom-checkbox:checked {
+            background-color: #8b0000;
+        }
+        .custom-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            color: #fbf8f0;
+            font-size: 0.75rem;
+            font-weight: bold;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Mobile typography & badge adjustments */
+        .stat-badge {
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-4 sm:py-8 px-2 sm:px-6 lg:px-8 text-base sm:text-lg">
+
+    <div class="max-w-4xl mx-auto space-y-6">
+
+        <!-- HEADER SCÉNARIO -->
+        <header class="card-parchment rounded-lg p-5 sm:p-8 text-center border-b-2 border-roman-red shadow-sm">
+            <span class="text-xs sm:text-sm font-cinzel font-bold tracking-widest text-roman-gold uppercase block mb-1">
+                Scénario JDR • Praetoria Prima
+            </span>
+            <h1 class="font-cinzel text-2xl sm:text-4xl font-black text-roman-red tracking-wider uppercase mb-2">
+                Quête 1 : Obscur Dessin
+            </h1>
+            <p class="font-serif italic text-sm sm:text-base text-roman-muted max-w-xl mx-auto">
+                Infiltration, conspiration politique et combat tactique au cœur des ruelles sombres de la Rome sous la République.
+            </p>
+        </header>
+
+        <!-- ACTE I -->
+        <section class="card-parchment rounded-lg p-4 sm:p-6 space-y-4 shadow-sm">
+            <div class="flex items-center space-x-3 border-b border-roman-gold/30 pb-2">
+                <span class="font-cinzel font-bold text-roman-red text-xl sm:text-2xl">I.</span>
+                <h2 class="font-cinzel text-lg sm:text-xl font-bold text-roman-dark uppercase">
+                    Introduction au Campement de la Praetoria Prima
+                </h2>
+            </div>
+
+            <p class="leading-relaxed">
+                Aube fraîche sur Rome. Les rayons du soleil percent la brume matinale sur le champ de Mars et le campement fortifié de la <strong>Praetoria Prima</strong>. La journée débute comme à son habitude par la discipline de fer de la légion : entraînement au maniement du pilum, manœuvres en formation serrée et course en armure sous les cris intransigeants des options.
+            </p>
+
+            <p class="leading-relaxed">
+                En fin de matinée, alors que la poussière de l'entraînement retombe à peine, une estafette interrompt la décurie. Les Personnages Joueurs (PJ) sont convoqués d'urgence sous le <em>principia</em> par le <strong>Centurion Princeps</strong>, agissant sous les ordres directs du <strong>Préteur</strong>.
+            </p>
+
+            <div class="bg-amber-900/5 border-l-4 border-roman-red p-3 sm:p-4 rounded-r text-sm sm:text-base space-y-2">
+                <div class="font-cinzel font-bold text-roman-red uppercase text-xs sm:text-sm tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-scroll"></i> Rapport Officiel (1ère Cohorte, 2nd Manipule, 1ère Centurie)
+                </div>
+                <p class="italic text-roman-dark leading-relaxed">
+                    « Des patrouilles discrètes signalent des rassemblements suspectés nocturnes et d'étranges mouvements de marchandises au cœur du quartier malfamé de la Suburre, plus particulièrement autour d'un temple abandonné dédié à Mars Ultor. Des civils non identifiés et des éléments armés semblent y fréquenter les lieux à des heures proscrites. »
+                </p>
+                <div class="text-xs sm:text-sm text-roman-muted font-semibold pt-1 border-t border-roman-gold/20">
+                    <i class="fa-solid fa-compass mr-1 text-roman-red"></i> <strong>Ordres du Préteur :</strong> Équipez-vous discrètement, rendez-vous dans la Suburre et faites la lumière sur cette activité illégale avant que la situation ne dégénère.
+                </div>
+            </div>
+
+            <div class="p-3 bg-parchment-card rounded border border-dcd1be/80 text-xs sm:text-sm space-y-1">
+                <strong class="font-cinzel text-roman-dark block uppercase"><i class="fa-solid fa-eye text-roman-gold mr-1"></i> Conseil MJ / Ambiance :</strong>
+                <p class="text-roman-muted">Insistez sur la rigueur de la garde prétorienne par opposition au chaos crasseux de la Suburre que les PJ vont découvrir dès la section suivante. Laissez-les choisir leur armement avant de partir.</p>
+            </div>
+        </section>
+
+        <!-- ACTE II -->
+        <section class="card-parchment rounded-lg p-4 sm:p-6 space-y-4 shadow-sm">
+            <div class="flex items-center space-x-3 border-b border-roman-gold/30 pb-2">
+                <span class="font-cinzel font-bold text-roman-red text-xl sm:text-2xl">II.</span>
+                <h2 class="font-cinzel text-lg sm:text-xl font-bold text-roman-dark uppercase">
+                    Le Temple Maudit de la Suburre
+                </h2>
+            </div>
+
+            <p class="leading-relaxed">
+                En s'enfonçant dans les méandres de la Suburre, l'atmosphère change radicalement : odeurs de saumure, d'égouts à ciel ouvert et effluves de viandes grillées. Le temple se dresse au fond d'une petite place crasseuse enclavée entre des <em>insulae</em> délabrées à plusieurs étages.
+            </p>
+
+            <div class="bg-amber-900/5 p-3 rounded border-l-2 border-roman-gold text-xs sm:text-sm space-y-1">
+                <strong class="font-cinzel text-roman-dark block"><i class="fa-solid fa-street-view mr-1 text-roman-gold"></i> Événement en chemin : Patrouille suspecte</strong>
+                <p>En approchant du temple, les PJ croisent un groupe d'<strong>affranchis à l'allure patibulaire</strong>, observant nerveusement les passants. Un test de <em>Discrétion / Psychologie</em> permet de remarquer qu'ils surveillent les accès au temple tout en feignant de mendier.</p>
+            </div>
+
+            <p class="leading-relaxed">
+                Le temple lui-même est délaissé : colonnes de tuf effritées, statues dépouillées de leurs ornements et poussière accumulée. Une fouille méthodique est indispensable.
+            </p>
+
+            <div class="bg-roman-gold/10 p-3 rounded border border-roman-gold/30 font-cinzel text-xs sm:text-sm font-bold text-roman-dark flex items-center gap-2">
+                <i class="fa-solid fa-dice-d20 text-roman-red text-base"></i> Test Requis : Perception + Recherche
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div class="p-3 rounded bg-amber-50/80 border border-amber-200 space-y-1">
+                    <strong class="font-cinzel text-roman-red block">Réussite Standard (Difficulté 10) :</strong>
+                    <p class="text-roman-dark">Traces de traînée fraîches au sol dans la poussière, marques d'impacts de caisses lourdes manipulées récemment et empreintes de brodequins militaires à côté de simples caligae de plébéiens.</p>
+                </div>
+                <div class="p-3 rounded bg-emerald-50/80 border border-emerald-200 space-y-1">
+                    <strong class="font-cinzel text-emerald-900 block">Grande Réussite (Difficulté 15+) :</strong>
+                    <p class="text-emerald-950">Découverte d'un mécanisme dissimulé sous la base de l'autel sacré. Un levier bascule le bloc de pierre, révélant une trappe menant à un sous-sol secret contenant un <strong>stock massif d'armes de guerre, de vivres et de bourses remplies de deniers</strong>.</p>
+                </div>
+            </div>
+
+            <div class="bg-parchment-card p-4 rounded border border-dcd1be space-y-3 text-xs sm:text-sm">
+                <div class="font-cinzel font-bold text-roman-dark uppercase tracking-wider text-xs border-b border-roman-gold/30 pb-1">
+                    Choix stratégique des Joueurs :
+                </div>
+                <label class="flex items-start space-x-3 cursor-pointer p-1.5 hover:bg-black/5 rounded transition">
+                    <input type="checkbox" class="custom-checkbox">
+                    <span class="text-roman-dark"><strong>Option A (Infiltration / Embuscade) :</strong> Monter une garde discrète dans le temple pour surprendre les trafiquants en plein acte.</span>
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer p-1.5 hover:bg-black/5 rounded transition">
+                    <input type="checkbox" class="custom-checkbox">
+                    <span class="text-roman-dark"><strong>Option B (Alerte Officielle) :</strong> Faire immédiatement rapport à la Cohorte Urbaine pour sécuriser le périmètre, saisir le matériel et le transférer au camp prétorien.</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- ACTE III -->
+        <section class="card-parchment rounded-lg p-4 sm:p-6 space-y-4 shadow-sm">
+            <div class="flex items-center space-x-3 border-b border-roman-gold/30 pb-2">
+                <span class="font-cinzel font-bold text-roman-red text-xl sm:text-2xl">III.</span>
+                <h2 class="font-cinzel text-lg sm:text-xl font-bold text-roman-dark uppercase">
+                    Complot & Contrebande au Cœur de la Cité
+                </h2>
+            </div>
+
+            <p class="leading-relaxed">
+                Quelle que soit l'option choisie, la triste vérité éclate : <strong>la Cohorte Urbaine est corrompue et directement impliquée dans la contrebande</strong>.
+            </p>
+
+            <div class="space-y-2 text-xs sm:text-sm bg-parchment-card p-3.5 rounded border border-dcd1be">
+                <strong class="font-cinzel text-roman-dark block border-b border-roman-gold/30 pb-1">Conséquences selon le choix de l'Acte II :</strong>
+                <p>• <strong>Si Option A (Surveillance) :</strong> À la nuit tombée, le temple est pris d'assaut par une vingtaine d'esclaves armés jusqu'aux dents, sous le commandement direct d'un <em>décurion de la garde urbaine</em> en tenue d'apparat.</p>
+                <p>• <strong>Si Option B (Saisie officielle) :</strong> Lors du transfert entre le temple et le camp prétorien, le convoi subit une mystérieuse "attaque" ou "disparition" organisée par la cohorte urbaine elle-même.</p>
+            </div>
+
+            <div class="p-3 sm:p-4 bg-amber-900/5 rounded border-l-4 border-roman-gold text-xs sm:text-sm space-y-2">
+                <strong class="font-cinzel text-roman-dark block uppercase tracking-wider"><i class="fa-solid fa-user-secret mr-1 text-roman-gold"></i> Renseignements des informateurs prétoriens :</strong>
+                <p class="leading-relaxed text-roman-muted">
+                    En questionnant le réseau d'espions de la <em>Praetoria Prima</em>, les PJ apprennent la macabre origine des armes : le Centurion de la Cohorte Urbaine a récemment fait confisquer un important lot d'armements à des marchands numides, massacres à l'appui. Il rassemble discrètement une armée d'esclaves et noue de solides alliances avec la faction sénatoriale opposée au régime impérial.
+                </p>
+            </div>
+        </section>
+
+        <!-- ACTE IV -->
+        <section class="card-parchment rounded-lg p-4 sm:p-6 space-y-4 shadow-sm">
+            <div class="flex items-center space-x-3 border-b border-roman-gold/30 pb-2">
+                <span class="font-cinzel font-bold text-roman-red text-xl sm:text-2xl">IV.</span>
+                <h2 class="font-cinzel text-lg sm:text-xl font-bold text-roman-dark uppercase">
+                    L'Assassinat du Sénateur Traître
+                </h2>
+            </div>
+
+            <p class="leading-relaxed">
+                Devant l'urgence de la conspiration, le Préteur ordonne une frappe chirurgicale. L'espion du groupe reçoit l'ordre direct d'exécuter le chef du parti sénatorial d'opposition au milieu de la foule romaine.
+            </p>
+
+            <div class="p-3.5 bg-red-900/5 border border-roman-red/30 rounded text-xs sm:text-sm space-y-2">
+                <div class="font-cinzel font-bold text-roman-red flex items-center gap-2 uppercase">
+                    <i class="fa-solid fa-crosshair"></i> Matériel d'Exception : Arbalète de Précision
+                </div>
+                <p class="text-roman-dark">L'assassin reçoit une arbalète à carreaux perforants induits d'un poison d'Orient foudroyant. Cet armement avant-gardiste garantit une mort rapide sans faire de bruit.</p>
+            </div>
+
+            <div class="text-xs sm:text-sm bg-parchment-card p-3.5 rounded border border-dcd1be space-y-2">
+                <strong class="font-cinzel text-roman-dark block border-b border-roman-gold/30 pb-1">Répartition tactique des rôles :</strong>
+                <p>• <strong>Diversion :</strong> Plusieurs PJ enfilent des panoplies de la Cohorte Urbaine pour déclencher un tumulte feint à l'extrémité de la rue.</p>
+                <p>• <strong>Guetteurs :</strong> Les membres restants surveillent les toits et ruelles adjacentes pour intercepter les gardes du corps.</p>
+                <p>• <strong>Exécution :</strong> L'espion tire depuis un balcon au-dessus du cortège puis s'évanouit dans la foule.</p>
+            </div>
+        </section>
+
+        <!-- ACTE V -->
+        <section class="card-parchment rounded-lg p-4 sm:p-6 space-y-4 shadow-sm">
+            <div class="flex items-center space-x-3 border-b border-roman-gold/30 pb-2">
+                <span class="font-cinzel font-bold text-roman-red text-xl sm:text-2xl">V.</span>
+                <h2 class="font-cinzel text-lg sm:text-xl font-bold text-roman-dark uppercase">
+                    La Filature & La Quête des Preuves
+                </h2>
+            </div>
+
+            <p class="leading-relaxed">
+                L'assassinat du chef de l'opposition plonge les conspirateurs dans une crise de panique. Le second du parti et le centurion rebelle organisent une réunion clandestine d'urgence. Le groupe doit les suivre sans se faire repérer et rassembler des preuves incontestables pour convaincre l'Empereur de déclencher l'assaut général.
+            </p>
+
+            <div class="space-y-2 text-xs sm:text-sm bg-parchment-card p-3.5 rounded border border-dcd1be">
+                <strong class="font-cinzel text-roman-dark block border-b border-roman-gold/30 pb-1"><i class="fa-solid fa-clipboard-check text-roman-red mr-1"></i> Prepreuves à réunir (minimum 3 requises) :</strong>
+                <label class="flex items-start space-x-3 cursor-pointer p-1 hover:bg-black/5 rounded">
+                    <input type="checkbox" class="custom-checkbox">
+                    <span><strong>Correspondances secrètes :</strong> Lettres d'intention signées promettant l'accès au Sénat aux chefs rebelles.</span>
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer p-1 hover:bg-black/5 rounded">
+                    <input type="checkbox" class="custom-checkbox">
+                    <span><strong>Témoignage du massacre :</strong> Survivant numide prêt à témoigner devant les tribunaux impériaux.</span>
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer p-1 hover:bg-black/5 rounded">
+                    <input type="checkbox" class="custom-checkbox">
+                    <span><strong>Aveux extorqués :</strong> Confession écrite d'un sénateur complice ou d'un intendant d'esclaves.</span>
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer p-1 hover:bg-black/5 rounded">
+                    <input type="checkbox" class="custom-checkbox">
+                    <span><strong>Flagrant délit :</strong> Observation directe du centurion remettant des armes de guerre à la rébellion.</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- ACTE VI -->
+        <section class="card-parchment rounded-lg p-4 sm:p-6 space-y-4 shadow-sm border-l-4 border-roman-red">
+            <div class="flex items-center space-x-3 border-b border-roman-gold/30 pb-2">
+                <span class="font-cinzel font-bold text-roman-red text-xl sm:text-2xl">VI.</span>
+                <h2 class="font-cinzel text-lg sm:text-xl font-bold text-roman-red uppercase">
+                    Assaut Final : Mort aux Traîtres !
+                </h2>
+            </div>
+
+            <p class="leading-relaxed">
+                Sur présentation des preuves, l'Empereur accorde les pleins pouvoirs à la décurie. Sous le couvert de la nuit, le groupe mène l'assaut final sur la villa fortifiée où s'est barricadée la direction du complot.
+            </p>
+
+            <div class="p-3.5 bg-red-900/10 rounded text-xs sm:text-sm text-roman-dark font-semibold space-y-1">
+                <div class="text-roman-red font-cinzel uppercase flex items-center gap-2">
+                    <i class="fa-solid fa-skull"></i> Mandat d'Exécution Impérial
+                </div>
+                <p>Objectif : Capturer ou éliminer la totalité des insurgés. Aucune preuve embarrassante pour le régime ni aucun témoin gênant ne doit sortir vivant du périmètre.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center text-xs font-cinzel font-bold pt-1">
+                <div class="p-2.5 bg-amber-900/10 rounded border border-amber-900/20">Vague 1 : Affranchis en arme</div>
+                <div class="p-2.5 bg-amber-900/10 rounded border border-amber-900/20">Vague 2 : Traîtres de la Cohorte Urbaine</div>
+                <div class="p-2.5 bg-roman-red text-white rounded shadow-sm">BOSS FINAL : Centurion Urbain</div>
+            </div>
+        </section>
+
+        <!-- ANNEXE : FICHES PNJ -->
+        <section class="card-parchment rounded-lg p-4 sm:p-6 space-y-5 shadow-sm">
+            <div class="flex items-center space-x-2 border-b border-roman-gold/30 pb-2">
+                <i class="fa-solid fa-users text-roman-gold text-lg sm:text-xl"></i>
+                <h2 class="font-cinzel text-lg sm:text-xl font-bold text-roman-dark uppercase">
+                    Caractéristiques des PNJ (Annexes MJ)
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <!-- PNJ 1: LÉGIONNAIRE ROMAIN -->
+                <div class="p-3.5 bg-parchment-card rounded border border-dcd1be space-y-2.5 text-xs sm:text-sm">
+                    <div class="flex flex-wrap justify-between items-center gap-1.5 border-b border-roman-gold/30 pb-2">
+                        <strong class="font-cinzel font-bold text-roman-red text-sm sm:text-base">Légionnaire Romain</strong>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="bg-roman-red text-white px-2 py-0.5 rounded font-cinzel font-bold stat-badge text-xs">PV: 18</span>
+                            <span class="bg-roman-gold text-white px-2 py-0.5 rounded font-cinzel font-bold stat-badge text-xs">PR: 7</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 text-center bg-black/5 py-1 px-2 rounded font-cinzel font-bold text-xs">
+                        <span>Virtus: 1</span><span>Fides: 1</span><span>Pietas: 1</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-y-1 gap-x-2 text-roman-muted text-xs">
+                        <span>Physique: 6</span><span>Présence: 4</span><span>Instinct: 5</span>
+                        <span>Dextérité: 5</span><span>Social: 4</span><span>Mental: 4</span>
+                        <span>Défense: 3</span><span>Initiative: 5</span><span>Foi: 4</span>
+                    </div>
+                    <div class="pt-1 border-t border-dcd1be/50"><strong>Compétences :</strong> Mêlée, Armes de jet, Athlétisme, Esquive, Stratégie, Vigilance, Intimidation, Premiers soins.</div>
+                    <div class="text-roman-muted"><strong>Équipement :</strong> 50 deniers, Cassis (+1 Tête), Lorica Segmenta (+3, -1 pénalité), Scutum (+3, -1 pénalité), Glaive (+6), Pilum (+7).</div>
+                </div>
+
+                <!-- PNJ 2: ESCLAVE ARME -->
+                <div class="p-3.5 bg-parchment-card rounded border border-dcd1be space-y-2.5 text-xs sm:text-sm">
+                    <div class="flex flex-wrap justify-between items-center gap-1.5 border-b border-roman-gold/30 pb-2">
+                        <strong class="font-cinzel font-bold text-roman-dark text-sm sm:text-base">Esclave Armé</strong>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="bg-roman-red text-white px-2 py-0.5 rounded font-cinzel font-bold stat-badge text-xs">PV: 15</span>
+                            <span class="bg-roman-gold text-white px-2 py-0.5 rounded font-cinzel font-bold stat-badge text-xs">PR: 1</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 text-center bg-black/5 py-1 px-2 rounded font-cinzel font-bold text-xs">
+                        <span>Virtus: 0</span><span>Fides: 1</span><span>Pietas: 2</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-y-1 gap-x-2 text-roman-muted text-xs">
+                        <span>Physique: 5</span><span>Présence: 4</span><span>Instinct: 6</span>
+                        <span>Dextérité: 5</span><span>Social: 4</span><span>Mental: 4</span>
+                        <span>Défense: 3</span><span>Initiative: 5</span><span>Foi: 3</span>
+                    </div>
+                    <div class="pt-1 border-t border-dcd1be/50"><strong>Compétences :</strong> Mêlée, Discrétion, Athlétisme, Vigilance, Premiers soins, Animaux, Artisanat.</div>
+                    <div class="text-roman-muted"><strong>Équipement :</strong> 5 deniers, Glaive (+6), Fronde (+3), Parma (+1 PR), Tunique simple (+0).</div>
+                </div>
+
+                <!-- PNJ 3: SÉNATEUR D'OPPOSITION -->
+                <div class="p-3.5 bg-parchment-card rounded border border-dcd1be space-y-2.5 text-xs sm:text-sm">
+                    <div class="flex flex-wrap justify-between items-center gap-1.5 border-b border-roman-gold/30 pb-2">
+                        <strong class="font-cinzel font-bold text-roman-dark text-sm sm:text-base">Sénateur d'Opposition</strong>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="bg-roman-red text-white px-2 py-0.5 rounded font-cinzel font-bold stat-badge text-xs">PV: 12</span>
+                            <span class="bg-gray-500 text-white px-2 py-0.5 rounded font-cinzel font-bold stat-badge text-xs">PR: 0</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 text-center bg-black/5 py-1 px-2 rounded font-cinzel font-bold text-xs">
+                        <span>Virtus: 0</span><span>Fides: 2</span><span>Pietas: 1</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-y-1 gap-x-2 text-roman-muted text-xs">
+                        <span>Physique: 4</span><span>Présence: 5</span><span>Instinct: 4</span>
+                        <span>Dextérité: 4</span><span>Social: 6</span><span>Mental: 5</span>
+                        <span>Défense: 2</span><span>Initiative: 4</span><span>Foi: 5</span>
+                    </div>
+                    <div class="pt-1 border-t border-dcd1be/50"><strong>Compétences :</strong> Art Oratoire, Langue (grec), Histoire, Milieu (haute société), Art, Subterfuge, Renseignement, Recherche.</div>
+                    <div class="text-roman-muted"><strong>Équipement :</strong> 200 deniers, Toge (+1 Présence), Pugio (+3), Bague de valeur (150 deniers).</div>
+                </div>
+
+                <!-- PNJ 4: GLADIATEUR / MERCENAIRE -->
+                <div class="p-3.5 bg-parchment-card rounded border border-dcd1be space-y-2.5 text-xs sm:text-sm">
+                    <div class="flex flex-wrap justify-between items-center gap-1.5 border-b border-roman-gold/30 pb-2">
+                        <strong class="font-cinzel font-bold text-roman-dark text-sm sm:text-base">Gladiateur / Mercenaire</strong>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="bg-roman-red text-white px-2 py-0.5 rounded font-cinzel font-bold stat-badge text-xs">PV: 21</span>
+                            <span class="bg-roman-gold text-white px-2 py-0.5 rounded font-cinzel font-bold stat-badge text-xs">PR: 3</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 text-center bg-black/5 py-1 px-2 rounded font-cinzel font-bold text-xs">
+                        <span>Virtus: 0</span><span>Fides: 2</span><span>Pietas: 1</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-y-1 gap-x-2 text-roman-muted text-xs">
+                        <span>Physique: 7</span><span>Présence: 4</span><span>Instinct: 5</span>
+                        <span>Dextérité: 4</span><span>Social: 4</span><span>Mental: 4</span>
+                        <span>Défense: 4</span><span>Initiative: 4</span><span>Foi: 5</span>
+                    </div>
+                    <div class="pt-1 border-t border-dcd1be/50"><strong>Compétences :</strong> Mêlée, Arme de jet, Athlétisme, Esquive, Intimidation, Vigilance.</div>
+                    <div class="text-roman-muted"><strong>Équipement :</strong> 100 deniers, Cuirasse de cuir (+1), Spatha (+6), Sparma (+1), Casque (+1).</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center text-xs font-cinzel text-roman-muted py-3">
+            S.P.Q.R. • Document Maître de Jeu • Praetoria Prima
+        </footer>
+
+    </div>
+
+</body>
+</html>
